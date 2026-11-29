@@ -370,6 +370,20 @@ document.getElementById("applicationFee").textContent =
   );
 }
 const category = document.getElementById("category");
+  const paymentProofInput = document.getElementById("paymentProof");
+const paymentPreview = document.getElementById("paymentPreview");
+
+paymentProofInput.addEventListener("change", function() {
+  const file = this.files[0];
+
+  if (file && file.type.startsWith("image/")) {
+    paymentPreview.src = URL.createObjectURL(file);
+    paymentPreview.style.display = "block";
+  } else {
+    paymentPreview.src = "";
+    paymentPreview.style.display = "none";
+  }
+});
   const dob = document.getElementById("dob");
 const ageField = document.getElementById("age");
 
