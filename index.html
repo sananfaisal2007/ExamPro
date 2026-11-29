@@ -2,311 +2,356 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ExamPro - Online Test</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ExamPro | Examination Portal</title>
 
-  <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: Arial, sans-serif;
-    }
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
 
-    body {
-      background: #f1f5f9;
-      color: #172033;
-      min-height: 100vh;
-    }
+body {
+  background: #f3f6fb;
+  color: #17233d;
+}
 
-    header {
-      background: #14213d;
-      color: white;
-      padding: 22px;
-      text-align: center;
-    }
+header {
+  background: #101d36;
+  color: white;
+  padding: 22px 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
 
-    header h1 {
-      font-size: 30px;
-      margin-bottom: 6px;
-    }
+.logo {
+  font-size: 27px;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
 
-    .container {
-      max-width: 750px;
-      margin: 45px auto;
-      padding: 20px;
-    }
+.logo span {
+  color: #60a5fa;
+}
 
-    .card {
-      background: white;
-      padding: 30px;
-      border-radius: 14px;
-      box-shadow: 0 5px 20px #00000012;
-    }
+.header-tag {
+  color: #cbd5e1;
+  font-size: 13px;
+}
 
-    h2 {
-      margin-bottom: 15px;
-    }
+.hero {
+  background: linear-gradient(120deg, #101d36, #1e3a65);
+  color: white;
+  padding: 65px 20px;
+  text-align: center;
+}
 
-    p {
-      color: #64748b;
-      line-height: 1.6;
-      margin-bottom: 20px;
-    }
+.hero h1 {
+  font-size: 38px;
+  margin-bottom: 15px;
+}
 
-    input {
-      width: 100%;
-      padding: 14px;
-      border: 1px solid #cbd5e1;
-      border-radius: 8px;
-      margin-bottom: 15px;
-      font-size: 16px;
-    }
+.hero p {
+  color: #dbeafe;
+  font-size: 16px;
+  line-height: 1.7;
+}
 
-    button {
-      background: #2563eb;
-      color: white;
-      border: none;
-      padding: 13px 22px;
-      border-radius: 8px;
-      cursor: pointer;
-      font-size: 16px;
-    }
+.container {
+  max-width: 1050px;
+  margin: -25px auto 50px;
+  padding: 0 20px;
+}
 
-    button:hover {
-      background: #1d4ed8;
-    }
+.card {
+  background: white;
+  border-radius: 15px;
+  padding: 28px;
+  margin-bottom: 22px;
+  box-shadow: 0 5px 25px #0000000b;
+}
 
-    .hidden {
-      display: none;
-    }
+.section-title {
+  font-size: 21px;
+  margin-bottom: 20px;
+}
 
-    .question {
-      font-size: 20px;
-      font-weight: bold;
-      margin: 25px 0;
-    }
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+}
 
-    .option {
-      display: block;
-      padding: 14px;
-      border: 1px solid #cbd5e1;
-      border-radius: 8px;
-      margin: 10px 0;
-      cursor: pointer;
-    }
+.stat {
+  background: #eff6ff;
+  border-radius: 12px;
+  padding: 22px;
+  text-align: center;
+}
 
-    .option:hover {
-      background: #eff6ff;
-    }
+.stat h2 {
+  color: #2563eb;
+  font-size: 28px;
+}
 
-    .option input {
-      width: auto;
-      margin: 0 10px 0 0;
-    }
+.stat p {
+  color: #64748b;
+  margin-top: 7px;
+  font-size: 13px;
+}
 
-    .topline {
-      display: flex;
-      justify-content: space-between;
-      gap: 10px;
-      color: #475569;
-    }
+.subject {
+  display: flex;
+  justify-content: space-between;
+  padding: 17px 5px;
+  border-bottom: 1px solid #e5eaf1;
+}
 
-    #result {
-      font-size: 22px;
-      font-weight: bold;
-      margin-top: 20px;
-    }
-  </style>
+.subject:last-child {
+  border: none;
+}
+
+.subject span:last-child {
+  font-weight: bold;
+  color: #2563eb;
+}
+
+.instructions {
+  padding-left: 20px;
+  color: #475569;
+  line-height: 2;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+}
+
+.field label {
+  display: block;
+  font-weight: bold;
+  margin-bottom: 8px;
+  font-size: 14px;
+}
+
+.field input {
+  width: 100%;
+  padding: 14px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  outline: none;
+  font-size: 15px;
+}
+
+.field input:focus {
+  border-color: #2563eb;
+}
+
+.checkbox {
+  margin: 20px 0;
+  display: flex;
+  gap: 10px;
+  color: #475569;
+  line-height: 1.5;
+  font-size: 14px;
+}
+
+.start-btn {
+  width: 100%;
+  background: #2563eb;
+  color: white;
+  border: none;
+  padding: 17px;
+  border-radius: 9px;
+  font-size: 17px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.start-btn:hover {
+  background: #1d4ed8;
+}
+
+footer {
+  background: #101d36;
+  color: #cbd5e1;
+  padding: 25px;
+  text-align: center;
+  font-size: 13px;
+}
+
+@media(max-width:650px) {
+  .hero h1 {
+    font-size: 28px;
+  }
+
+  .stats {
+    grid-template-columns: 1fr;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  header {
+    padding: 18px;
+  }
+}
+</style>
 </head>
 
 <body>
 
 <header>
-  <h1>ExamPro</h1>
-  <p style="color:white;margin:0;">Online Examination System</p>
+  <div class="logo">Exam<span>Pro</span></div>
+  <div class="header-tag">ONLINE EXAMINATION PORTAL</div>
 </header>
 
-<div class="container">
+<section class="hero">
+  <h1>Welcome to Examination</h1>
+  <p>
+    Please read all examination details and instructions carefully
+    before starting your test.
+  </p>
+</section>
 
-  <div class="card" id="welcome">
-    <h2>Welcome to ExamPro</h2>
-    <p>Enter your name to start your examination.</p>
+<main class="container">
 
-    <input type="text" id="studentName"
-      placeholder="Enter your full name">
+  <section class="card">
+    <h2 class="section-title">Examination Overview</h2>
 
-    <button onclick="startTest()">Start Examination</button>
-  </div>
+    <div class="stats">
+      <div class="stat">
+        <h2>100</h2>
+        <p>Total Questions</p>
+      </div>
 
-  <div class="card hidden" id="exam">
-    <div class="topline">
-      <span id="progress">Question 1</span>
-      <span id="timer">90:00</span>
+      <div class="stat">
+        <h2>100</h2>
+        <p>Total Marks</p>
+      </div>
+
+      <div class="stat">
+        <h2>90 Min</h2>
+        <p>Examination Duration</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 class="section-title">Subjects & Marks Distribution</h2>
+
+    <div class="subject">
+      <span>Biology</span>
+      <span>25 MCQs | 25 Marks</span>
     </div>
 
-    <div class="question" id="question"></div>
+    <div class="subject">
+      <span>Physics</span>
+      <span>20 MCQs | 20 Marks</span>
+    </div>
 
-    <div id="options"></div>
+    <div class="subject">
+      <span>Chemistry</span>
+      <span>20 MCQs | 20 Marks</span>
+    </div>
 
-    <br>
-    <button onclick="nextQuestion()" id="nextBtn">
-      Next Question
+    <div class="subject">
+      <span>English</span>
+      <span>15 MCQs | 15 Marks</span>
+    </div>
+
+    <div class="subject">
+      <span>Intelligence</span>
+      <span>20 MCQs | 20 Marks</span>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 class="section-title">Important Instructions</h2>
+
+    <ol class="instructions">
+      <li>Total examination duration is 90 minutes.</li>
+      <li>The examination contains 100 multiple-choice questions.</li>
+      <li>Each question carries one mark.</li>
+      <li>Select one answer for every question.</li>
+      <li>Read every question carefully before answering.</li>
+      <li>Do not refresh or close the examination page.</li>
+      <li>Only one attempt is allowed per authorized roll number.</li>
+      <li>Results and correct answers will not be displayed to the student.</li>
+      <li>Once the examination begins, leaving the test may terminate the attempt.</li>
+    </ol>
+  </section>
+
+  <section class="card">
+    <h2 class="section-title">Student Registration</h2>
+
+    <p style="color:#64748b; margin-bottom:22px;">
+      Enter your details to proceed to examination verification.
+    </p>
+
+    <div class="form-grid">
+      <div class="field">
+        <label for="studentName">Full Name</label>
+        <input id="studentName" type="text"
+          placeholder="Enter your full name">
+      </div>
+
+      <div class="field">
+        <label for="rollNumber">Roll Number</label>
+        <input id="rollNumber" type="text"
+          placeholder="Enter your assigned roll number">
+      </div>
+    </div>
+
+    <div class="checkbox">
+      <input type="checkbox" id="agreement">
+      <label for="agreement">
+        I have read and understood all examination instructions.
+        I agree to follow the examination rules.
+      </label>
+    </div>
+
+    <button class="start-btn" onclick="startVerification()">
+      START EXAMINATION
     </button>
-  </div>
 
-  <div class="card hidden" id="finished">
-    <h2>Examination Completed!</h2>
-    <p id="studentResult"></p>
-    <div id="result"></div>
-  </div>
+    <p id="message" style="color:#dc2626; margin-top:15px;"></p>
+  </section>
 
-</div>
+</main>
+
+<footer>
+  ExamPro Online Examination System<br>
+  © 2026 ExamPro. All Rights Reserved.
+</footer>
 
 <script>
-  const questions = [
-    {
-      subject: "Biology",
-      question: "Who is known as the basic structural and functional unit of life?",
-      options: ["Tissue", "Cell", "Organ", "Nucleus"],
-      answer: 1
-    },
-    {
-      subject: "Biology",
-      question: "Which organelle is known as the powerhouse of the cell?",
-      options: ["Ribosome", "Nucleus", "Mitochondria", "Golgi body"],
-      answer: 2
-    },
-    {
-      subject: "Physics",
-      question: "Which of the following is a vector quantity?",
-      options: ["Mass", "Speed", "Distance", "Velocity"],
-      answer: 3
-    },
-    {
-      subject: "Chemistry",
-      question: "What is the atomic number equal to?",
-      options: [
-        "Number of neutrons",
-        "Number of protons",
-        "Protons + neutrons",
-        "Number of shells"
-      ],
-      answer: 1
-    },
-    {
-      subject: "English",
-      question: "Which word is a noun?",
-      options: ["Beautiful", "Quickly", "Book", "Run"],
-      answer: 2
-    }
-  ];
+function startVerification() {
+  const name = document.getElementById("studentName").value.trim();
+  const roll = document.getElementById("rollNumber").value.trim();
+  const agreement = document.getElementById("agreement").checked;
+  const message = document.getElementById("message");
 
-  let current = 0;
-  let score = 0;
-  let answers = {};
-  let timeLeft = 90 * 60;
-  let timerInterval;
-
-  function startTest() {
-    const name = document.getElementById("studentName").value.trim();
-
-    if (!name) {
-      alert("Please enter your name.");
-      return;
-    }
-
-    document.getElementById("welcome").classList.add("hidden");
-    document.getElementById("exam").classList.remove("hidden");
-
-    showQuestion();
-
-    timerInterval = setInterval(() => {
-      timeLeft--;
-
-      const minutes = Math.floor(timeLeft / 60);
-      const seconds = timeLeft % 60;
-
-      document.getElementById("timer").textContent =
-        String(minutes).padStart(2, "0") + ":" +
-        String(seconds).padStart(2, "0");
-
-      if (timeLeft <= 0) {
-        finishTest();
-      }
-    }, 1000);
+  if (!name || !roll) {
+    message.textContent = "Please enter your name and roll number.";
+    return;
   }
 
-  function showQuestion() {
-    const q = questions[current];
-
-    document.getElementById("progress").textContent =
-      q.subject + " | Question " + (current + 1) +
-      " of " + questions.length;
-
-    document.getElementById("question").textContent = q.question;
-
-    const optionsDiv = document.getElementById("options");
-    optionsDiv.innerHTML = "";
-
-    q.options.forEach((option, index) => {
-      const label = document.createElement("label");
-      label.className = "option";
-
-      const radio = document.createElement("input");
-      radio.type = "radio";
-      radio.name = "answer";
-      radio.value = index;
-      radio.checked = answers[current] === index;
-
-      radio.addEventListener("change", () => {
-        answers[current] = index;
-      });
-
-      label.appendChild(radio);
-      label.appendChild(document.createTextNode(option));
-      optionsDiv.appendChild(label);
-    });
-
-    document.getElementById("nextBtn").textContent =
-      current === questions.length - 1 ? "Submit Test" : "Next Question";
+  if (!agreement) {
+    message.textContent = "Please accept the examination instructions.";
+    return;
   }
 
-  function nextQuestion() {
-    if (answers[current] === undefined) {
-      alert("Please select an answer first.");
-      return;
-    }
-
-    if (current < questions.length - 1) {
-      current++;
-      showQuestion();
-    } else {
-      finishTest();
-    }
-  }
-
-  function finishTest() {
-    clearInterval(timerInterval);
-
-    score = 0;
-
-    questions.forEach((q, index) => {
-      if (answers[index] === q.answer) {
-        score++;
-      }
-    });
-
-    document.getElementById("exam").classList.add("hidden");
-    document.getElementById("finished").classList.remove("hidden");
-
-    document.getElementById("studentResult").textContent =
-      "Student: " + document.getElementById("studentName").value;
-
-    document.getElementById("result").textContent =
-      "Your Score: " + score + " / " + questions.length;
-  }
+  message.style.color = "#2563eb";
+  message.textContent =
+    "Details entered successfully. Verification system will be connected in the next development step.";
+}
 </script>
 
 </body>
