@@ -466,7 +466,10 @@ if (!paymentProof.type.startsWith("image/")) {
   alert("Please upload a valid image.");
   return;
 }
-
+if (paymentProof.size > 5 * 1024 * 1024) {
+  alert("Payment screenshot must be smaller than 5 MB.");
+  return;
+}
 alert("Application details completed! Payment proof is ready for verification. Final submission will be enabled after backend activation.");
 return;
 });
