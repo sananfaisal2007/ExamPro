@@ -1,0 +1,332 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Examination & Syllabus | MERITQUEST</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  background: #101827;
+  color: white;
+  line-height: 1.7;
+}
+
+header {
+  padding: 22px 8%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #293447;
+}
+
+.logo {
+  color: #d6a84b;
+  font-size: 25px;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+
+header a {
+  color: #d6a84b;
+  text-decoration: none;
+}
+
+.hero {
+  text-align: center;
+  padding: 75px 8%;
+  background: linear-gradient(120deg, #26354d, #101827);
+}
+
+.hero small {
+  color: #d6a84b;
+  letter-spacing: 3px;
+  font-weight: bold;
+}
+
+h1 {
+  font-size: clamp(35px, 6vw, 55px);
+  margin: 15px 0;
+}
+
+h1 span, h2 span {
+  color: #d6a84b;
+}
+
+.hero p {
+  color: #b9c3d1;
+  max-width: 650px;
+  margin: auto;
+}
+
+.container {
+  max-width: 1050px;
+  padding: 55px 7%;
+  margin: auto;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 15px;
+  margin-bottom: 55px;
+}
+
+.stat {
+  background: #19263a;
+  border: 1px solid #34445b;
+  border-radius: 8px;
+  padding: 22px 10px;
+  text-align: center;
+}
+
+.stat h2 {
+  color: #d6a84b;
+  font-size: 30px;
+}
+
+.stat p {
+  color: #aeb9c8;
+  font-size: 13px;
+}
+
+.section {
+  margin-bottom: 45px;
+}
+
+.section h2 {
+  font-size: 29px;
+  margin-bottom: 18px;
+}
+
+.intro {
+  color: #b9c3d1;
+  margin-bottom: 20px;
+}
+
+.topic-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+}
+
+.topic {
+  padding: 20px;
+  border-radius: 8px;
+  background: #19263a;
+  border: 1px solid #34445b;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.number {
+  color: #d6a84b;
+  font-size: 20px;
+  font-weight: bold;
+}
+
+.topic h3 {
+  font-size: 16px;
+}
+
+.rules {
+  background: #19263a;
+  padding: 25px;
+  border-radius: 8px;
+  border: 1px solid #34445b;
+}
+
+.rules ul {
+  padding-left: 22px;
+  color: #b9c3d1;
+}
+
+.rules li {
+  margin: 10px 0;
+}
+
+.notice {
+  margin-top: 25px;
+  padding: 20px;
+  border-left: 4px solid #d6a84b;
+  background: #19263a;
+  color: #b9c3d1;
+}
+
+footer {
+  padding: 30px;
+  text-align: center;
+  border-top: 1px solid #293447;
+  color: #8492a6;
+}
+
+@media(max-width:650px) {
+  header {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .topic-grid {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">MERITQUEST</div>
+  <a href="index.html">← Back to Home</a>
+</header>
+
+<section class="hero">
+  <small>EXAMINATION PROGRAM</small>
+  <h1>Intelligence <span>Examination</span></h1>
+  <p>
+    Challenge your reasoning, analytical thinking,
+    problem-solving and pattern recognition skills.
+  </p>
+</section>
+
+<main class="container">
+
+  <section class="stats">
+    <div class="stat">
+      <h2>100</h2>
+      <p>Total MCQs</p>
+    </div>
+
+    <div class="stat">
+      <h2>100</h2>
+      <p>Total Marks</p>
+    </div>
+
+    <div class="stat">
+      <h2>90</h2>
+      <p>Minutes</p>
+    </div>
+
+    <div class="stat">
+      <h2>01</h2>
+      <p>Subject: Intelligence</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>Examination <span>Overview</span></h2>
+
+    <p class="intro">
+      MERITQUEST's proposed examination consists of
+      100 intelligence-based multiple-choice questions.
+      The examination is designed to assess logical
+      reasoning, analytical ability, verbal understanding
+      and visual pattern recognition.
+    </p>
+  </section>
+
+  <section class="section">
+    <h2>Intelligence <span>Syllabus</span></h2>
+
+    <p class="intro">
+      The examination will focus exclusively on
+      intelligence and reasoning questions.
+    </p>
+
+    <div class="topic-grid">
+
+      <div class="topic">
+        <div class="number">01</div>
+        <h3>Verbal Reasoning</h3>
+      </div>
+
+      <div class="topic">
+        <div class="number">02</div>
+        <h3>Non-Verbal Reasoning</h3>
+      </div>
+
+      <div class="topic">
+        <div class="number">03</div>
+        <h3>Number Series</h3>
+      </div>
+
+      <div class="topic">
+        <div class="number">04</div>
+        <h3>Alphabet Series</h3>
+      </div>
+
+      <div class="topic">
+        <div class="number">05</div>
+        <h3>Coding & Decoding</h3>
+      </div>
+
+      <div class="topic">
+        <div class="number">06</div>
+        <h3>Analogies</h3>
+      </div>
+
+      <div class="topic">
+        <div class="number">07</div>
+        <h3>Logical Reasoning</h3>
+      </div>
+
+      <div class="topic">
+        <div class="number">08</div>
+        <h3>Pattern Recognition</h3>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>Examination <span>Rules</span></h2>
+
+    <div class="rules">
+      <ul>
+        <li>The examination will contain 100 MCQs.</li>
+        <li>Each question will carry one mark.</li>
+        <li>Total examination duration will be 90 minutes.</li>
+        <li>Only intelligence-based questions will be included.</li>
+        <li>Each approved roll number will be assigned one attempt.</li>
+        <li>Detailed examination instructions will be shown before the test.</li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="notice">
+    <strong style="color:#d6a84b;">
+      Important Notice
+    </strong>
+    <p>
+      This is the proposed examination structure.
+      The final syllabus, rules, eligibility and schedule
+      will be published before applications open.
+      MERITQUEST is an independent examination initiative.
+    </p>
+  </div>
+
+</main>
+
+<footer>
+  <strong style="color:#d6a84b;">MERITQUEST</strong>
+  <br>
+  Excellence • Knowledge • Merit
+  <br>
+  © 2026 MERITQUEST. All rights reserved.
+</footer>
+
+</body>
+</html>
