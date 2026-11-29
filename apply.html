@@ -278,6 +278,26 @@ footer {
 
 <script>
 const category = document.getElementById("category");
+  const dob = document.getElementById("dob");
+const ageField = document.getElementById("age");
+
+dob.addEventListener("change", function() {
+  if (!this.value) return;
+
+  const birthDate = new Date(this.value + "T00:00:00");
+  const today = new Date();
+
+  let age = today.getFullYear() - birthDate.getFullYear();
+
+  const birthdayNotReached =
+    today.getMonth() < birthDate.getMonth() ||
+    (today.getMonth() === birthDate.getMonth() &&
+     today.getDate() < birthDate.getDate());
+
+  if (birthdayNotReached) age--;
+
+  ageField.value = age >= 0 ? age + " years" : "Invalid date";
+});
 const info = document.getElementById("categoryInfo");
 
 category.addEventListener("change", function() {
