@@ -1,0 +1,299 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Apply Now | MERITQUEST</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  background: #101827;
+  color: white;
+}
+
+header {
+  padding: 20px 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  border-bottom: 1px solid #293447;
+}
+
+.logo {
+  color: #d6a84b;
+  font-size: 25px;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+
+nav {
+  display: flex;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+nav a {
+  color: #d6a84b;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.hero {
+  text-align: center;
+  padding: 55px 20px 30px;
+}
+
+.hero h1 {
+  font-size: 42px;
+  margin-bottom: 10px;
+}
+
+.hero span {
+  color: #d6a84b;
+}
+
+.hero p {
+  color: #aeb9c8;
+}
+
+.container {
+  max-width: 750px;
+  margin: 20px auto 60px;
+  padding: 35px;
+  background: #19263a;
+  border: 1px solid #34445b;
+  border-radius: 12px;
+}
+
+h2 {
+  color: #d6a84b;
+  margin: 25px 0 18px;
+  font-size: 20px;
+}
+
+h2:first-child {
+  margin-top: 0;
+}
+
+label {
+  display: block;
+  margin: 15px 0 7px;
+  color: #dce3ed;
+  font-size: 14px;
+}
+
+input, select {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #46536a;
+  border-radius: 6px;
+  background: #101827;
+  color: white;
+  outline: none;
+}
+
+input:focus, select:focus {
+  border-color: #d6a84b;
+}
+
+option {
+  background: #101827;
+}
+
+.category-info {
+  background: #101827;
+  padding: 15px;
+  margin-top: 15px;
+  border-left: 3px solid #d6a84b;
+  color: #b9c3d1;
+  font-size: 14px;
+  display: none;
+}
+
+.terms {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 25px 0;
+  color: #b9c3d1;
+  font-size: 13px;
+}
+
+.terms input {
+  width: auto;
+  margin-top: 3px;
+}
+
+button {
+  width: 100%;
+  padding: 15px;
+  background: #d6a84b;
+  color: #101827;
+  border: none;
+  border-radius: 6px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #edc46d;
+}
+
+footer {
+  text-align: center;
+  padding: 25px;
+  border-top: 1px solid #293447;
+  color: #8492a6;
+}
+
+@media(max-width:600px) {
+  .container {
+    margin: 15px;
+    padding: 22px;
+  }
+
+  .hero h1 {
+    font-size: 32px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">MERITQUEST</div>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="syllabus.html">Syllabus</a>
+    <a href="awards.html">Awards</a>
+    <a href="apply.html">Apply Now</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <h1>Apply <span>Now</span></h1>
+  <p>Take your first step towards excellence and merit.</p>
+</section>
+
+<div class="container">
+
+<form id="applicationForm">
+
+  <h2>01. Personal Information</h2>
+
+  <label>Full Name</label>
+  <input type="text" placeholder="Enter your full name" required>
+
+  <label>Father's Name</label>
+  <input type="text" placeholder="Enter father's name" required>
+
+  <label>Date of Birth</label>
+  <input type="date" required>
+
+  <label>Gender</label>
+  <select required>
+    <option value="">Select Gender</option>
+    <option>Male</option>
+    <option>Female</option>
+    <option>Other</option>
+  </select>
+
+  <h2>02. Contact Information</h2>
+
+  <label>Email Address</label>
+  <input type="email" placeholder="example@email.com" required>
+
+  <label>Mobile Number</label>
+  <input type="tel" placeholder="03XXXXXXXXX" required>
+
+  <label>City</label>
+  <input type="text" placeholder="Enter your city" required>
+
+  <h2>03. Educational Information</h2>
+
+  <label>Current Education Level</label>
+  <select required>
+    <option value="">Select Education</option>
+    <option>Matric</option>
+    <option>Intermediate / FSc / FA / ICS</option>
+    <option>Undergraduate / BS</option>
+    <option>Graduate</option>
+    <option>Postgraduate</option>
+    <option>Other</option>
+  </select>
+
+  <label>Institute / University Name</label>
+  <input type="text" placeholder="Enter institute name">
+
+  <h2>04. Examination Category</h2>
+
+  <label>Select Your Category</label>
+  <select id="category" required>
+    <option value="">Choose Examination Category</option>
+    <option value="secondary">Secondary Education Category (16–18)</option>
+    <option value="undergraduate">Higher Secondary & Undergraduate Category (18–24)</option>
+    <option value="graduate">Graduate & Professional Development Category (24–34)</option>
+  </select>
+
+  <div class="category-info" id="categoryInfo"></div>
+
+  <div class="terms">
+    <input type="checkbox" id="agree" required>
+    <label for="agree" style="margin:0;">
+      I confirm that the information provided is accurate.
+      I understand that my age and education eligibility
+      will be verified before approval.
+    </label>
+  </div>
+
+  <button type="submit">Submit Application</button>
+
+</form>
+
+</div>
+
+<footer>
+  <strong style="color:#d6a84b;">MERITQUEST</strong>
+  <br>
+  Excellence • Knowledge • Merit
+  <br>
+  © 2026 MERITQUEST. All rights reserved.
+</footer>
+
+<script>
+const category = document.getElementById("category");
+const info = document.getElementById("categoryInfo");
+
+category.addEventListener("change", function() {
+
+  const descriptions = {
+    secondary: "Secondary Education Category — Proposed age range: 16–18 years.",
+    undergraduate: "Higher Secondary & Undergraduate Category — Proposed age range: 18–24 years.",
+    graduate: "Graduate & Professional Development Category — Proposed age range: 24–34 years."
+  };
+
+  info.textContent = descriptions[this.value] || "";
+  info.style.display = this.value ? "block" : "none";
+});
+
+document.getElementById("applicationForm").addEventListener("submit", function(e) {
+  e.preventDefault();
+  alert("This is a frontend demonstration. Applications are not being stored or submitted yet. Official registration will open after backend activation.");
+});
+</script>
+
+</body>
+</html>
