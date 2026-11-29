@@ -373,6 +373,11 @@ document.getElementById("applicationFee").textContent =
     new Event("change")
   );
 }
+  function backToCategories() {
+  document.getElementById("applicationContainer").style.display = "none";
+  document.getElementById("categorySelection").style.display = "block";
+  document.getElementById("categorySelection").scrollIntoView({behavior:"smooth"});
+}
 const category = document.getElementById("category");
   const paymentProofInput = document.getElementById("paymentProof");
 const paymentPreview = document.getElementById("paymentPreview");
