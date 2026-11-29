@@ -308,6 +308,52 @@
       </div>
     </section>
 
+<section class="section" id="exam-schedule" style="background:#151f30;border-top:1px solid #293447;border-bottom:1px solid #293447;">
+
+  <div class="tag">MERITQUEST EXAMINATION</div>
+
+  <h2>Upcoming <span style="color:#d6a84b;">Test Schedule</span></h2>
+
+  <p class="section-intro">
+    Stay updated with registration deadlines and upcoming examination dates.
+  </p>
+
+  <div style="max-width:850px;margin:auto;background:#19263a;border:1px solid #46536a;border-radius:12px;padding:30px;text-align:left;">
+
+    <h3 style="color:#d6a84b;margin-bottom:20px;">Next Examination</h3>
+
+    <p style="color:#b9c3d1;margin-bottom:8px;">Registration Opening Date</p>
+    <h3 id="registrationStart" style="margin-bottom:20px;">To Be Announced</h3>
+
+    <p style="color:#b9c3d1;margin-bottom:8px;">Application Last Date</p>
+    <h3 id="applicationDeadline" style="color:#d6a84b;margin-bottom:20px;">To Be Announced</h3>
+
+    <p style="color:#b9c3d1;margin-bottom:8px;">Examination Date</p>
+    <h3 id="examDate" style="margin-bottom:25px;">To Be Announced</h3>
+
+    <div style="border-top:1px solid #46536a;padding-top:20px;">
+
+      <h3 style="color:#d6a84b;margin-bottom:15px;">Application Deadline Countdown</h3>
+
+      <div id="applicationCountdown" style="font-size:22px;font-weight:bold;color:white;">
+        Schedule Coming Soon
+      </div>
+
+      <h3 style="color:#d6a84b;margin:25px 0 15px;">Examination Countdown</h3>
+
+      <div id="examCountdown" style="font-size:22px;font-weight:bold;color:white;">
+        Schedule Coming Soon
+      </div>
+
+    </div>
+
+    <a href="apply.html" class="btn primary" style="margin-top:25px;">
+      APPLY NOW →
+    </a>
+
+  </div>
+</section>
+
     <section class="stats">
       <div class="stat">
         <h2>01</h2>
@@ -423,6 +469,67 @@
     <br>
     © 2026 MERITQUEST. All rights reserved.
   </footer>
+
+<script>
+const registrationStartDate = null;
+const applicationDeadlineDate = null;
+const examinationDate = null;
+
+function formatDate(date) {
+  return date.toLocaleDateString("en-GB", {
+    day: "2-digit",
+    month: "long",
+    year: "numeric"
+  });
+}
+
+function updateCountdown(targetDate, elementId) {
+  const element = document.getElementById(elementId);
+
+  if (!targetDate) {
+    element.textContent = "Schedule Coming Soon";
+    return;
+  }
+
+  const now = new Date();
+  const difference = targetDate.getTime() - now.getTime();
+
+  if (difference <= 0) {
+    element.textContent = "Date Reached / Closed";
+    return;
+  }
+
+  const days = Math.floor(difference / (1000 * 60 * 60 * 24));
+  const hours = Math.floor((difference / (1000 * 60 * 60)) % 24);
+  const minutes = Math.floor((difference / (1000 * 60)) % 60);
+  const seconds = Math.floor((difference / 1000) % 60);
+
+  element.textContent =
+    `${days} Days : ${hours} Hours : ${minutes} Minutes : ${seconds} Seconds`;
+}
+
+function updateSchedule() {
+  const start = registrationStartDate ? new Date(registrationStartDate) : null;
+  const deadline = applicationDeadlineDate ? new Date(applicationDeadlineDate) : null;
+  const exam = examinationDate ? new Date(examinationDate) : null;
+
+  document.getElementById("registrationStart").textContent =
+    start ? formatDate(start) : "To Be Announced";
+
+  document.getElementById("applicationDeadline").textContent =
+    deadline ? formatDate(deadline) : "To Be Announced";
+
+  document.getElementById("examDate").textContent =
+    exam ? formatDate(exam) : "To Be Announced";
+
+  updateCountdown(deadline, "applicationCountdown");
+  updateCountdown(exam, "examCountdown");
+}
+
+updateSchedule();
+setInterval(updateSchedule, 1000);
+</script>
+</body>
 
 </body>
 </html>
