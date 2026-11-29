@@ -348,6 +348,18 @@ dob.addEventListener("change", checkEligibility);
 category.addEventListener("change", checkEligibility);
 document.getElementById("applicationForm").addEventListener("submit", function(e) {
   e.preventDefault();
+  const selectedAge = parseInt(ageField.value);
+
+const rules = {
+  secondary: selectedAge >= 16 && selectedAge <= 17,
+  undergraduate: selectedAge >= 18 && selectedAge <= 23,
+  graduate: selectedAge >= 24 && selectedAge <= 34
+};
+
+if (!rules[category.value]) {
+  alert("Application rejected! Your age does not match the selected category.");
+  return;
+}
   alert("This is a frontend demonstration. Applications are not being stored or submitted yet. Official registration will open after backend activation.");
 });
 </script>
