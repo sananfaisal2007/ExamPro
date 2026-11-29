@@ -2,357 +2,426 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ExamPro | Examination Portal</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="MERITQUEST - Your Knowledge. Your Journey. Your Merit.">
+  <title>MERITQUEST | Excellence Through Merit</title>
 
-<style>
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-  font-family: Arial, sans-serif;
-}
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
 
-body {
-  background: #f3f6fb;
-  color: #17233d;
-}
+    body {
+      background: #101827;
+      color: #ffffff;
+    }
 
-header {
-  background: #101d36;
-  color: white;
-  padding: 22px 7%;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
+    header {
+      min-height: 82px;
+      padding: 18px 7%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #293447;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
 
-.logo {
-  font-size: 27px;
-  font-weight: bold;
-  letter-spacing: 1px;
-}
+    .logo {
+      color: #d6a84b;
+      font-size: 27px;
+      font-weight: 800;
+      letter-spacing: 2px;
+    }
 
-.logo span {
-  color: #60a5fa;
-}
+    nav {
+      display: flex;
+      gap: 25px;
+      flex-wrap: wrap;
+    }
 
-.header-tag {
-  color: #cbd5e1;
-  font-size: 13px;
-}
+    nav a {
+      color: #e5e7eb;
+      text-decoration: none;
+      font-size: 14px;
+      transition: 0.3s;
+    }
 
-.hero {
-  background: linear-gradient(120deg, #101d36, #1e3a65);
-  color: white;
-  padding: 65px 20px;
-  text-align: center;
-}
+    nav a:hover {
+      color: #d6a84b;
+    }
 
-.hero h1 {
-  font-size: 38px;
-  margin-bottom: 15px;
-}
+    .hero {
+      min-height: 620px;
+      padding: 100px 8%;
+      display: flex;
+      align-items: center;
+      background:
+        radial-gradient(ellipse at 85% 40%, #26354d 0%, transparent 45%),
+        linear-gradient(120deg, #101827, #17243a);
+    }
 
-.hero p {
-  color: #dbeafe;
-  font-size: 16px;
-  line-height: 1.7;
-}
+    .hero-content {
+      max-width: 750px;
+    }
 
-.container {
-  max-width: 1050px;
-  margin: -25px auto 50px;
-  padding: 0 20px;
-}
+    .tag {
+      color: #d6a84b;
+      letter-spacing: 4px;
+      font-size: 12px;
+      font-weight: bold;
+      margin-bottom: 25px;
+    }
 
-.card {
-  background: white;
-  border-radius: 15px;
-  padding: 28px;
-  margin-bottom: 22px;
-  box-shadow: 0 5px 25px #0000000b;
-}
+    h1 {
+      font-size: clamp(43px, 7vw, 76px);
+      line-height: 1.08;
+      margin-bottom: 25px;
+    }
 
-.section-title {
-  font-size: 21px;
-  margin-bottom: 20px;
-}
+    h1 span {
+      color: #d6a84b;
+    }
 
-.stats {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 15px;
-}
+    .hero p {
+      color: #b9c3d1;
+      font-size: 17px;
+      line-height: 1.8;
+      max-width: 620px;
+      margin-bottom: 35px;
+    }
 
-.stat {
-  background: #eff6ff;
-  border-radius: 12px;
-  padding: 22px;
-  text-align: center;
-}
+    .buttons {
+      display: flex;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
 
-.stat h2 {
-  color: #2563eb;
-  font-size: 28px;
-}
+    .btn {
+      display: inline-block;
+      padding: 15px 27px;
+      border-radius: 5px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: 0.3s;
+    }
 
-.stat p {
-  color: #64748b;
-  margin-top: 7px;
-  font-size: 13px;
-}
+    .primary {
+      background: #d6a84b;
+      color: #101827;
+    }
 
-.subject {
-  display: flex;
-  justify-content: space-between;
-  padding: 17px 5px;
-  border-bottom: 1px solid #e5eaf1;
-}
+    .primary:hover {
+      background: #f0c96f;
+      transform: translateY(-3px);
+    }
 
-.subject:last-child {
-  border: none;
-}
+    .secondary {
+      border: 1px solid #d6a84b;
+      color: #d6a84b;
+    }
 
-.subject span:last-child {
-  font-weight: bold;
-  color: #2563eb;
-}
+    .secondary:hover {
+      background: #d6a84b;
+      color: #101827;
+    }
 
-.instructions {
-  padding-left: 20px;
-  color: #475569;
-  line-height: 2;
-}
+    .stats {
+      padding: 45px 8%;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      background: #151f30;
+      border-top: 1px solid #293447;
+      border-bottom: 1px solid #293447;
+    }
 
-.form-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 15px;
-}
+    .stat {
+      text-align: center;
+      padding: 15px;
+    }
 
-.field label {
-  display: block;
-  font-weight: bold;
-  margin-bottom: 8px;
-  font-size: 14px;
-}
+    .stat h2 {
+      color: #d6a84b;
+      font-size: 28px;
+      margin-bottom: 10px;
+    }
 
-.field input {
-  width: 100%;
-  padding: 14px;
-  border: 1px solid #cbd5e1;
-  border-radius: 8px;
-  outline: none;
-  font-size: 15px;
-}
+    .stat p {
+      color: #b9c3d1;
+      font-size: 14px;
+    }
 
-.field input:focus {
-  border-color: #2563eb;
-}
+    .section {
+      padding: 85px 8%;
+      text-align: center;
+    }
 
-.checkbox {
-  margin: 20px 0;
-  display: flex;
-  gap: 10px;
-  color: #475569;
-  line-height: 1.5;
-  font-size: 14px;
-}
+    .section h2 {
+      font-size: 35px;
+      margin-bottom: 15px;
+    }
 
-.start-btn {
-  width: 100%;
-  background: #2563eb;
-  color: white;
-  border: none;
-  padding: 17px;
-  border-radius: 9px;
-  font-size: 17px;
-  font-weight: bold;
-  cursor: pointer;
-}
+    .section h2 span {
+      color: #d6a84b;
+    }
 
-.start-btn:hover {
-  background: #1d4ed8;
-}
+    .section-intro {
+      color: #aeb9c8;
+      line-height: 1.8;
+      max-width: 650px;
+      margin: 0 auto 40px;
+    }
 
-footer {
-  background: #101d36;
-  color: #cbd5e1;
-  padding: 25px;
-  text-align: center;
-  font-size: 13px;
-}
+    .features {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+      text-align: left;
+    }
 
-@media(max-width:650px) {
-  .hero h1 {
-    font-size: 28px;
-  }
+    .feature {
+      background: #19263a;
+      border: 1px solid #293b54;
+      border-radius: 9px;
+      padding: 30px;
+      transition: 0.3s;
+    }
 
-  .stats {
-    grid-template-columns: 1fr;
-  }
+    .feature:hover {
+      transform: translateY(-5px);
+      border-color: #d6a84b;
+    }
 
-  .form-grid {
-    grid-template-columns: 1fr;
-  }
+    .feature .symbol {
+      font-size: 30px;
+      margin-bottom: 20px;
+    }
 
-  header {
-    padding: 18px;
-  }
-}
-</style>
+    .feature h3 {
+      color: #d6a84b;
+      margin-bottom: 12px;
+    }
+
+    .feature p {
+      color: #b9c3d1;
+      line-height: 1.7;
+      font-size: 14px;
+    }
+
+    .cta {
+      margin: 20px 8% 80px;
+      padding: 55px 25px;
+      background: linear-gradient(120deg, #26354d, #19263a);
+      border: 1px solid #46536a;
+      border-radius: 12px;
+      text-align: center;
+    }
+
+    .cta h2 {
+      font-size: 32px;
+      margin-bottom: 15px;
+    }
+
+    .cta p {
+      color: #b9c3d1;
+      margin-bottom: 25px;
+    }
+
+    footer {
+      padding: 30px 8%;
+      text-align: center;
+      border-top: 1px solid #293447;
+      color: #8492a6;
+      font-size: 13px;
+      line-height: 2;
+    }
+
+    @media (max-width: 750px) {
+      header {
+        justify-content: center;
+      }
+
+      nav {
+        justify-content: center;
+        gap: 15px;
+      }
+
+      .hero {
+        min-height: 520px;
+        padding: 75px 7%;
+      }
+
+      .stats,
+      .features {
+        grid-template-columns: 1fr;
+      }
+
+      .section {
+        padding: 65px 7%;
+      }
+    }
+  </style>
 </head>
 
 <body>
 
-<header>
-  <div class="logo">Exam<span>Pro</span></div>
-  <div class="header-tag">ONLINE EXAMINATION PORTAL</div>
-</header>
+  <header>
+    <div class="logo">MERITQUEST</div>
 
-<section class="hero">
-  <h1>Welcome to Examination</h1>
-  <p>
-    Please read all examination details and instructions carefully
-    before starting your test.
-  </p>
-</section>
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#features">Features</a>
+      <a href="#awards">Awards</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
 
-<main class="container">
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-content">
+        <div class="tag">EXCELLENCE • KNOWLEDGE • MERIT</div>
 
-  <section class="card">
-    <h2 class="section-title">Examination Overview</h2>
+        <h1>
+          Your Knowledge.<br>
+          Your Journey.<br>
+          Your <span>Merit.</span>
+        </h1>
 
-    <div class="stats">
+        <p>
+          Welcome to MERITQUEST — a platform designed to
+          recognize knowledge, reward dedication, and
+          celebrate academic excellence. Challenge yourself
+          and take the next step in your journey.
+        </p>
+
+        <div class="buttons">
+          <a href="#apply" class="btn primary">APPLY NOW →</a>
+          <a href="#about" class="btn secondary">EXPLORE PROGRAM</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="stats">
       <div class="stat">
-        <h2>100</h2>
-        <p>Total Questions</p>
+        <h2>01</h2>
+        <p>A Journey of Knowledge</p>
       </div>
 
       <div class="stat">
-        <h2>100</h2>
-        <p>Total Marks</p>
+        <h2>100%</h2>
+        <p>Commitment to Merit</p>
       </div>
 
       <div class="stat">
-        <h2>90 Min</h2>
-        <p>Examination Duration</p>
+        <h2>∞</h2>
+        <p>Opportunities to Excel</p>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section class="card">
-    <h2 class="section-title">Subjects & Marks Distribution</h2>
+    <section class="section" id="about">
+      <h2>About <span>MERITQUEST</span></h2>
 
-    <div class="subject">
-      <span>Biology</span>
-      <span>25 MCQs | 25 Marks</span>
-    </div>
+      <p class="section-intro">
+        MERITQUEST is an independent examination and
+        merit competition initiative. Our goal is to
+        provide students with an opportunity to test
+        their knowledge and earn recognition for their
+        performance.
+      </p>
+    </section>
 
-    <div class="subject">
-      <span>Physics</span>
-      <span>20 MCQs | 20 Marks</span>
-    </div>
+    <section class="section" id="features">
+      <h2>Explore <span>Opportunities</span></h2>
 
-    <div class="subject">
-      <span>Chemistry</span>
-      <span>20 MCQs | 20 Marks</span>
-    </div>
+      <p class="section-intro">
+        Everything students need for a structured
+        examination and merit experience.
+      </p>
 
-    <div class="subject">
-      <span>English</span>
-      <span>15 MCQs | 15 Marks</span>
-    </div>
+      <div class="features">
+        <div class="feature">
+          <div class="symbol">📝</div>
+          <h3>Online Examination</h3>
+          <p>
+            Participate in a structured online examination
+            and challenge your knowledge.
+          </p>
+        </div>
 
-    <div class="subject">
-      <span>Intelligence</span>
-      <span>20 MCQs | 20 Marks</span>
-    </div>
-  </section>
+        <div class="feature" id="awards">
+          <div class="symbol">🏆</div>
+          <h3>Merit Awards</h3>
+          <p>
+            Outstanding performers can earn recognition
+            through merit-based awards.
+          </p>
+        </div>
 
-  <section class="card">
-    <h2 class="section-title">Important Instructions</h2>
+        <div class="feature">
+          <div class="symbol">🎓</div>
+          <h3>Digital Certificates</h3>
+          <p>
+            Participants will receive digital certificates
+            according to the published program rules.
+          </p>
+        </div>
 
-    <ol class="instructions">
-      <li>Total examination duration is 90 minutes.</li>
-      <li>The examination contains 100 multiple-choice questions.</li>
-      <li>Each question carries one mark.</li>
-      <li>Select one answer for every question.</li>
-      <li>Read every question carefully before answering.</li>
-      <li>Do not refresh or close the examination page.</li>
-      <li>Only one attempt is allowed per authorized roll number.</li>
-      <li>Results and correct answers will not be displayed to the student.</li>
-      <li>Once the examination begins, leaving the test may terminate the attempt.</li>
-    </ol>
-  </section>
+        <div class="feature">
+          <div class="symbol">📚</div>
+          <h3>Official Syllabus</h3>
+          <p>
+            Explore examination subjects, syllabus,
+            marks distribution, and preparation details.
+          </p>
+        </div>
 
-  <section class="card">
-    <h2 class="section-title">Student Registration</h2>
+        <div class="feature">
+          <div class="symbol">📊</div>
+          <h3>Merit List</h3>
+          <p>
+            Discover top performers and celebrate
+            academic achievement.
+          </p>
+        </div>
 
-    <p style="color:#64748b; margin-bottom:22px;">
-      Enter your details to proceed to examination verification.
-    </p>
-
-    <div class="form-grid">
-      <div class="field">
-        <label for="studentName">Full Name</label>
-        <input id="studentName" type="text"
-          placeholder="Enter your full name">
+        <div class="feature">
+          <div class="symbol">🔐</div>
+          <h3>Fair Examination</h3>
+          <p>
+            Our planned examination system will include
+            controlled access and secure result management.
+          </p>
+        </div>
       </div>
+    </section>
 
-      <div class="field">
-        <label for="rollNumber">Roll Number</label>
-        <input id="rollNumber" type="text"
-          placeholder="Enter your assigned roll number">
-      </div>
-    </div>
+    <section class="cta" id="apply">
+      <h2>Your Journey Starts Here.</h2>
 
-    <div class="checkbox">
-      <input type="checkbox" id="agreement">
-      <label for="agreement">
-        I have read and understood all examination instructions.
-        I agree to follow the examination rules.
-      </label>
-    </div>
+      <p>
+        Get ready to challenge yourself with MERITQUEST.
+        Application details will be announced soon.
+      </p>
 
-    <button class="start-btn" onclick="startVerification()">
-      START EXAMINATION
-    </button>
+      <a href="#contact" class="btn primary">
+        APPLICATIONS COMING SOON
+      </a>
+    </section>
+  </main>
 
-    <p id="message" style="color:#dc2626; margin-top:15px;"></p>
-  </section>
-
-</main>
-
-<footer>
-  ExamPro Online Examination System<br>
-  © 2026 ExamPro. All Rights Reserved.
-</footer>
-
-<script>
-function startVerification() {
-  const name = document.getElementById("studentName").value.trim();
-  const roll = document.getElementById("rollNumber").value.trim();
-  const agreement = document.getElementById("agreement").checked;
-  const message = document.getElementById("message");
-
-  if (!name || !roll) {
-    message.textContent = "Please enter your name and roll number.";
-    return;
-  }
-
-  if (!agreement) {
-    message.textContent = "Please accept the examination instructions.";
-    return;
-  }
-
-  message.style.color = "#2563eb";
-  message.textContent =
-    "Details entered successfully. Verification system will be connected in the next development step.";
-}
-</script>
+  <footer id="contact">
+    <strong style="color:#d6a84b;">MERITQUEST</strong>
+    <br>
+    Excellence • Knowledge • Merit
+    <br>
+    © 2026 MERITQUEST. All rights reserved.
+  </footer>
 
 </body>
 </html>
