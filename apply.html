@@ -294,7 +294,7 @@ footer {
   <h3 style="color:#d6a84b;">Payment Information</h3>
 
   <p style="color:#b9c3d1;margin-top:10px;">
-    Application Fee: Fee amount will be announced.
+    Application Fee: <strong id="applicationFee" style="color:#d6a84b;">Select Category</strong>
   </p>
 
   <p style="color:#b9c3d1;margin-top:8px;">
@@ -353,6 +353,10 @@ footer {
   document.getElementById("applicationContainer").style.display = "block";
 
   document.getElementById("category").value = selectedCategory;
+    const fee = selectedCategory === "graduate" ? 1000 : 500;
+
+document.getElementById("applicationFee").textContent =
+  "Rs. " + fee.toLocaleString("en-PK");
 
   document.getElementById("applicationContainer").scrollIntoView({
     behavior: "smooth"
