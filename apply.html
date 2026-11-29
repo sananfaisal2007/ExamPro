@@ -501,8 +501,47 @@ if (paymentProof.size > 5 * 1024 * 1024) {
   alert("Payment screenshot must be smaller than 5 MB.");
   return;
 }
-alert("Application details completed! Payment proof is ready for verification. Final submission will be enabled after backend activation.");
-return;
+document.getElementById("applicationContainer").innerHTML = `
+  <div style="max-width:650px;margin:50px auto;padding:40px 25px;
+  background:#19263a;border:1px solid #d6a84b;border-radius:12px;
+  text-align:center;">
+
+    <div style="font-size:55px;color:#4ade80;">✓</div>
+
+    <h1 style="color:#d6a84b;margin:20px 0;">
+      Application Details Completed!
+    </h1>
+
+    <p style="color:#b9c3d1;line-height:1.8;">
+      Thank you for choosing MERITQUEST.
+      Your application details are ready for review.
+    </p>
+
+    <div style="background:#101827;padding:22px;
+    border-radius:8px;margin-top:25px;">
+
+      <h3 style="color:#d6a84b;margin-bottom:12px;">
+        Your Roll Number
+      </h3>
+
+      <p style="color:white;line-height:1.8;">
+        Your MERITQUEST Roll Number will be provided
+        after your application and payment have been verified.
+      </p>
+
+      <p style="color:#b9c3d1;margin-top:15px;line-height:1.8;">
+        Your Roll Number will be sent manually to your
+        registered WhatsApp number or Gmail.
+      </p>
+
+    </div>
+
+    <p style="color:#8492a6;font-size:12px;margin-top:25px;">
+      Please wait for further communication from MERITQUEST.
+    </p>
+
+  </div>
+`;
 });
 </script>
 
