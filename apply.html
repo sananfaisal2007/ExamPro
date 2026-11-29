@@ -374,6 +374,11 @@ document.getElementById("applicationFee").textContent =
   );
 }
   function backToCategories() {
+    document.getElementById("applicationForm").reset();
+document.getElementById("paymentPreview").src = "";
+document.getElementById("paymentPreview").style.display = "none";
+document.getElementById("age").value = "";
+document.getElementById("categoryInfo").style.display = "none";
   document.getElementById("applicationContainer").style.display = "none";
   document.getElementById("categorySelection").style.display = "block";
   document.getElementById("categorySelection").scrollIntoView({behavior:"smooth"});
