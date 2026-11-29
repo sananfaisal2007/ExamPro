@@ -1,0 +1,313 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ExamPro - Online Test</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: #f1f5f9;
+      color: #172033;
+      min-height: 100vh;
+    }
+
+    header {
+      background: #14213d;
+      color: white;
+      padding: 22px;
+      text-align: center;
+    }
+
+    header h1 {
+      font-size: 30px;
+      margin-bottom: 6px;
+    }
+
+    .container {
+      max-width: 750px;
+      margin: 45px auto;
+      padding: 20px;
+    }
+
+    .card {
+      background: white;
+      padding: 30px;
+      border-radius: 14px;
+      box-shadow: 0 5px 20px #00000012;
+    }
+
+    h2 {
+      margin-bottom: 15px;
+    }
+
+    p {
+      color: #64748b;
+      line-height: 1.6;
+      margin-bottom: 20px;
+    }
+
+    input {
+      width: 100%;
+      padding: 14px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      margin-bottom: 15px;
+      font-size: 16px;
+    }
+
+    button {
+      background: #2563eb;
+      color: white;
+      border: none;
+      padding: 13px 22px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    button:hover {
+      background: #1d4ed8;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .question {
+      font-size: 20px;
+      font-weight: bold;
+      margin: 25px 0;
+    }
+
+    .option {
+      display: block;
+      padding: 14px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      margin: 10px 0;
+      cursor: pointer;
+    }
+
+    .option:hover {
+      background: #eff6ff;
+    }
+
+    .option input {
+      width: auto;
+      margin: 0 10px 0 0;
+    }
+
+    .topline {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      color: #475569;
+    }
+
+    #result {
+      font-size: 22px;
+      font-weight: bold;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h1>ExamPro</h1>
+  <p style="color:white;margin:0;">Online Examination System</p>
+</header>
+
+<div class="container">
+
+  <div class="card" id="welcome">
+    <h2>Welcome to ExamPro</h2>
+    <p>Enter your name to start your examination.</p>
+
+    <input type="text" id="studentName"
+      placeholder="Enter your full name">
+
+    <button onclick="startTest()">Start Examination</button>
+  </div>
+
+  <div class="card hidden" id="exam">
+    <div class="topline">
+      <span id="progress">Question 1</span>
+      <span id="timer">90:00</span>
+    </div>
+
+    <div class="question" id="question"></div>
+
+    <div id="options"></div>
+
+    <br>
+    <button onclick="nextQuestion()" id="nextBtn">
+      Next Question
+    </button>
+  </div>
+
+  <div class="card hidden" id="finished">
+    <h2>Examination Completed!</h2>
+    <p id="studentResult"></p>
+    <div id="result"></div>
+  </div>
+
+</div>
+
+<script>
+  const questions = [
+    {
+      subject: "Biology",
+      question: "Who is known as the basic structural and functional unit of life?",
+      options: ["Tissue", "Cell", "Organ", "Nucleus"],
+      answer: 1
+    },
+    {
+      subject: "Biology",
+      question: "Which organelle is known as the powerhouse of the cell?",
+      options: ["Ribosome", "Nucleus", "Mitochondria", "Golgi body"],
+      answer: 2
+    },
+    {
+      subject: "Physics",
+      question: "Which of the following is a vector quantity?",
+      options: ["Mass", "Speed", "Distance", "Velocity"],
+      answer: 3
+    },
+    {
+      subject: "Chemistry",
+      question: "What is the atomic number equal to?",
+      options: [
+        "Number of neutrons",
+        "Number of protons",
+        "Protons + neutrons",
+        "Number of shells"
+      ],
+      answer: 1
+    },
+    {
+      subject: "English",
+      question: "Which word is a noun?",
+      options: ["Beautiful", "Quickly", "Book", "Run"],
+      answer: 2
+    }
+  ];
+
+  let current = 0;
+  let score = 0;
+  let answers = {};
+  let timeLeft = 90 * 60;
+  let timerInterval;
+
+  function startTest() {
+    const name = document.getElementById("studentName").value.trim();
+
+    if (!name) {
+      alert("Please enter your name.");
+      return;
+    }
+
+    document.getElementById("welcome").classList.add("hidden");
+    document.getElementById("exam").classList.remove("hidden");
+
+    showQuestion();
+
+    timerInterval = setInterval(() => {
+      timeLeft--;
+
+      const minutes = Math.floor(timeLeft / 60);
+      const seconds = timeLeft % 60;
+
+      document.getElementById("timer").textContent =
+        String(minutes).padStart(2, "0") + ":" +
+        String(seconds).padStart(2, "0");
+
+      if (timeLeft <= 0) {
+        finishTest();
+      }
+    }, 1000);
+  }
+
+  function showQuestion() {
+    const q = questions[current];
+
+    document.getElementById("progress").textContent =
+      q.subject + " | Question " + (current + 1) +
+      " of " + questions.length;
+
+    document.getElementById("question").textContent = q.question;
+
+    const optionsDiv = document.getElementById("options");
+    optionsDiv.innerHTML = "";
+
+    q.options.forEach((option, index) => {
+      const label = document.createElement("label");
+      label.className = "option";
+
+      const radio = document.createElement("input");
+      radio.type = "radio";
+      radio.name = "answer";
+      radio.value = index;
+      radio.checked = answers[current] === index;
+
+      radio.addEventListener("change", () => {
+        answers[current] = index;
+      });
+
+      label.appendChild(radio);
+      label.appendChild(document.createTextNode(option));
+      optionsDiv.appendChild(label);
+    });
+
+    document.getElementById("nextBtn").textContent =
+      current === questions.length - 1 ? "Submit Test" : "Next Question";
+  }
+
+  function nextQuestion() {
+    if (answers[current] === undefined) {
+      alert("Please select an answer first.");
+      return;
+    }
+
+    if (current < questions.length - 1) {
+      current++;
+      showQuestion();
+    } else {
+      finishTest();
+    }
+  }
+
+  function finishTest() {
+    clearInterval(timerInterval);
+
+    score = 0;
+
+    questions.forEach((q, index) => {
+      if (answers[index] === q.answer) {
+        score++;
+      }
+    });
+
+    document.getElementById("exam").classList.add("hidden");
+    document.getElementById("finished").classList.remove("hidden");
+
+    document.getElementById("studentResult").textContent =
+      "Student: " + document.getElementById("studentName").value;
+
+    document.getElementById("result").textContent =
+      "Your Score: " + score + " / " + questions.length;
+  }
+</script>
+
+</body>
+</html>
