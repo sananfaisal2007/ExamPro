@@ -449,7 +449,26 @@ if (!rules[category.value]) {
   alert("Application rejected! Your age does not match the selected category.");
   return;
 }
-  alert("This is a frontend demonstration. Applications are not being stored or submitted yet. Official registration will open after backend activation.");
+ const transactionId = document.getElementById("transactionId").value.trim();
+const paymentProof = document.getElementById("paymentProof").files[0];
+
+if (!transactionId) {
+  alert("Please enter your payment transaction ID.");
+  return;
+}
+
+if (!paymentProof) {
+  alert("Please upload your payment screenshot.");
+  return;
+}
+
+if (!paymentProof.type.startsWith("image/")) {
+  alert("Please upload a valid image.");
+  return;
+}
+
+alert("Application details completed! Payment proof is ready for verification. Final submission will be enabled after backend activation.");
+return;
 });
 </script>
 
