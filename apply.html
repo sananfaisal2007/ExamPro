@@ -311,7 +311,41 @@ category.addEventListener("change", function() {
   info.textContent = descriptions[this.value] || "";
   info.style.display = this.value ? "block" : "none";
 });
+function checkEligibility() {
+  if (!dob.value || !category.value) return;
 
+  const birthDate = new Date(dob.value + "T00:00:00");
+  const today = new Date();
+
+  let age = today.getFullYear() - birthDate.getFullYear();
+
+  if (
+    today.getMonth() < birthDate.getMonth() ||
+    (today.getMonth() === birthDate.getMonth() &&
+     today.getDate() < birthDate.getDate())
+  ) {
+    age--;
+  }
+
+  const rules = {
+    secondary: age >= 16 && age <= 17,
+    undergraduate: age >= 18 && age <= 23,
+    graduate: age >= 24 && age <= 34
+  };
+
+  if (rules[category.value]) {
+    info.textContent = "✓ You are eligible for this examination category.";
+    info.style.color = "#4ade80";
+  } else {
+    info.textContent = "✗ Your age does not match this examination category. Please select the correct category.";
+    info.style.color = "#f87171";
+  }
+
+  info.style.display = "block";
+}
+
+dob.addEventListener("change", checkEligibility);
+category.addEventListener("change", checkEligibility);
 document.getElementById("applicationForm").addEventListener("submit", function(e) {
   e.preventDefault();
   alert("This is a frontend demonstration. Applications are not being stored or submitted yet. Official registration will open after backend activation.");
