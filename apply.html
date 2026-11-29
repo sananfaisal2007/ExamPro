@@ -448,9 +448,9 @@ function checkEligibility() {
   }
 
   const rules = {
-    secondary: age >= 16 && age <= 17,
-    undergraduate: age >= 18 && age <= 23,
-    graduate: age >= 24 && age <= 34
+    secondary: age >= 16 && age <= 20,
+undergraduate: age >= 21 && age <= 24,
+graduate: age >= 25 && age <= 32
   };
 
   if (rules[category.value]) {
@@ -471,9 +471,9 @@ document.getElementById("applicationForm").addEventListener("submit", function(e
   const selectedAge = parseInt(ageField.value);
 
 const rules = {
-  secondary: selectedAge >= 16 && selectedAge <= 17,
-  undergraduate: selectedAge >= 18 && selectedAge <= 23,
-  graduate: selectedAge >= 24 && selectedAge <= 34
+  secondary: selectedAge >= 16 && selectedAge <= 20,
+undergraduate: selectedAge >= 21 && selectedAge <= 24,
+graduate: selectedAge >= 25 && selectedAge <= 32
 };
 
 if (!rules[category.value]) {
