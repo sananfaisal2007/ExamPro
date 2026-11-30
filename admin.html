@@ -125,6 +125,56 @@ button:hover {
   </p>
 
 </div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
+<script>
+const SUPABASE_URL = "https://athywhtfrecedfhsezng.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_IQtNeJdWDz-hUXAw60n3FA_7jssbl2r";
+
+const supabase = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_ANON_KEY
+);
+
+document.getElementById("adminLoginForm").addEventListener("submit", async function(e) {
+  e.preventDefault();
+
+  const email = document.getElementById("adminEmail").value.trim();
+  const password = document.getElementById("adminPassword").value;
+  const button = this.querySelector("button");
+
+  button.disabled = true;
+  button.textContent = "PLEASE WAIT...";
+
+  try {
+    const { data, error } = await supabase.auth.signInWithPassword({
+      email,
+      password
+    });
+
+    if (error) throw error;
+
+    const { data: adminRecord, error: adminError } = await supabase
+      .from("admin_users")
+      .select("user_id")
+      .eq("user_id", data.user.id)
+      .maybeSingle();
+
+    if (adminError) throw adminError;
+
+    if (!adminRecord) {
+      await supabase.auth.signOut();
+      throw new Error("Access denied. You are not an authorized administrator.");
+    }
+
+    window.location.href = "admin-dashboard.html";
+
+  } catch (error) {
+    alert(error.message);
+    button.disabled = false;
+    button.textContent = "LOGIN TO DASHBOARD";
+  }
+});
+</script>
 </body>
 </html>
