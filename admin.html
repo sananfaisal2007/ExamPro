@@ -1,0 +1,130 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MERITQUEST | Admin Login</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #101827;
+  font-family: Arial, sans-serif;
+  color: #ffffff;
+  padding: 20px;
+}
+
+.login-box {
+  width: 100%;
+  max-width: 420px;
+  background: #19263a;
+  border: 1px solid #d6a84b;
+  border-radius: 14px;
+  padding: 40px 30px;
+  text-align: center;
+}
+
+.logo {
+  color: #d6a84b;
+  font-size: 30px;
+  font-weight: bold;
+  letter-spacing: 3px;
+  margin-bottom: 10px;
+}
+
+.subtitle {
+  color: #aeb9c8;
+  font-size: 13px;
+  margin-bottom: 30px;
+}
+
+h2 {
+  color: #ffffff;
+  margin-bottom: 25px;
+}
+
+label {
+  display: block;
+  text-align: left;
+  margin: 15px 0 8px;
+  color: #d6a84b;
+}
+
+input {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #46536a;
+  border-radius: 7px;
+  background: #101827;
+  color: white;
+  outline: none;
+}
+
+button {
+  width: 100%;
+  padding: 14px;
+  margin-top: 25px;
+  background: #d6a84b;
+  color: #101827;
+  border: none;
+  border-radius: 7px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #efc66c;
+}
+
+.footer {
+  color: #8492a6;
+  font-size: 12px;
+  margin-top: 25px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="login-box">
+
+  <div class="logo">MERITQUEST</div>
+
+  <p class="subtitle">EXCELLENCE • KNOWLEDGE • MERIT</p>
+
+  <h2>Administrator Login</h2>
+
+  <form id="adminLoginForm">
+
+    <label>Email Address</label>
+    <input type="email" id="adminEmail"
+    placeholder="Enter admin email" required>
+
+    <label>Password</label>
+    <input type="password" id="adminPassword"
+    placeholder="Enter admin password" required>
+
+    <button type="submit">LOGIN TO DASHBOARD</button>
+
+  </form>
+
+  <p class="footer">
+    Authorized Personnel Only
+    <br><br>
+    MERITQUEST Administration
+  </p>
+
+</div>
+
+</body>
+</html>
