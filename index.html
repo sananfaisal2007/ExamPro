@@ -530,8 +530,8 @@
 
 <script>
 const registrationStartDate = new Date("2026-12-01T00:00:00");
-const applicationDeadlineDate = new Date("2026-12-20T23:59:59");
-const examinationDate = null;
+const applicationDeadlineDate = new Date("2026-12-17T23:59:59");
+const examinationDate = new Date("2026-12-27T11:00:00");
 
 function formatDate(date) {
   return date.toLocaleDateString("en-GB", {
@@ -578,7 +578,7 @@ function updateSchedule() {
     deadline ? formatDate(deadline) : "To Be Announced";
 
   document.getElementById("examDate").textContent =
-    exam ? formatDate(exam) : "To Be Announced";
+    exam ? `${formatDate(exam)} | 11:00 AM – 1:00 PM` : "To Be Announced";
 
   updateCountdown(deadline, "applicationCountdown");
   updateCountdown(exam, "examCountdown");
