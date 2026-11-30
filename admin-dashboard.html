@@ -256,7 +256,7 @@ async function loadDashboard() {
 
   const { data: applications, error } = await supabase
     .from("applications")
-    .select("full_name,father_name,date_of_birth,age,gender,email,mobile,city,education_level,institute_name,category,application_fee,transaction_id,payment_proof_path,application_status,roll_number,created_at")
+    .select("id,full_name,father_name,date_of_birth,age,gender,email,mobile,city,education_level,institute_name,category,application_fee,transaction_id,payment_proof_path,application_status,roll_number,created_at")
     .order("created_at", { ascending: false });
 
   if (error) {
