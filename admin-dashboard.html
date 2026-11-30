@@ -242,7 +242,7 @@ async function loadDashboard() {
 
   const user = sessionData.session.user;
 
-  const { data: adminRecord, error: adminError } = await supabase
+  const { data: adminRecord, error: adminError } = await supabaseClient
     .from("admin_users")
     .select("user_id")
     .eq("user_id", user.id)
@@ -255,7 +255,7 @@ async function loadDashboard() {
     return;
   }
 
-  const { data: applications, error } = await supabase
+  const { data: applications, error } = await supabaseClient
     .from("applications")
     .select("id,full_name,father_name,date_of_birth,age,gender,email,mobile,city,education_level,institute_name,category,application_fee,transaction_id,payment_proof_path,application_status,roll_number,created_at")
     .order("created_at", { ascending: false });
@@ -342,7 +342,7 @@ async function loadDashboard() {
 
     const newTab = window.open("about:blank", "_blank");
 
-    const { data, error } = await supabase.storage
+    const { data, error } = await supabaseClient.storage
       .from("payment-proofs")
       .createSignedUrl(path, 60);
 
@@ -373,7 +373,7 @@ async function loadDashboard() {
     button.disabled = true;
 
     try {
-      const { data, error } = await supabase.functions.invoke(
+      const { data, error } = await supabaseClient.functions.invoke(
         "manage-application",
         {
           body: {
