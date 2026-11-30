@@ -200,6 +200,7 @@ th {
 <th>Transaction ID</th>
 <th>Status</th>
 <th>Roll Number</th>
+            <th>Actions</th>
           </tr>
         </thead>
 
@@ -319,6 +320,15 @@ async function loadDashboard() {
 </td>
 <td>${safe(app.application_status)}</td>
 <td>${safe(app.roll_number)}</td>
+<td>
+  <button class="approve-btn" data-id="${safe(app.id)}">
+    APPROVE
+  </button>
+
+  <button class="reject-btn" data-id="${safe(app.id)}">
+    REJECT
+  </button>
+</td>
     </tr>
   `).join("");
   document.querySelectorAll(".view-proof").forEach(button => {
