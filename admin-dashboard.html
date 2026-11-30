@@ -312,10 +312,41 @@ async function loadDashboard() {
 <td>${safe(app.category)}</td>
 <td>Rs. ${safe(app.application_fee)}</td>
 <td>${safe(app.transaction_id)}</td>
+<td>
+  <button class="view-proof" data-path="${safe(app.payment_proof_path)}">
+    VIEW PAYMENT
+  </button>
+</td>
 <td>${safe(app.application_status)}</td>
 <td>${safe(app.roll_number)}</td>
     </tr>
   `).join("");
+  document.querySelectorAll(".view-proof").forEach(button => {
+  button.addEventListener("click", async () => {
+    const path = button.dataset.path;
+
+    if (!path) {
+      alert("Payment screenshot not found.");
+      return;
+    }
+
+    const newTab = window.open("about:blank", "_blank");
+
+    const { data, error } = await supabase.storage
+      .from("payment-proofs")
+      .createSignedUrl(path, 60);
+
+    if (error || !data?.signedUrl) {
+      if (newTab) newTab.close();
+      alert("Could not open payment screenshot.");
+      return;
+    }
+
+    if (newTab) {
+      newTab.location.href = data.signedUrl;
+    }
+  });
+});
 }
 
 document.getElementById("logoutButton").addEventListener("click", async () => {
