@@ -147,7 +147,7 @@ document.getElementById("adminLoginForm").addEventListener("submit", async funct
   button.textContent = "PLEASE WAIT...";
 
   try {
-    const { data, error } = await supabase.auth.signInWithPassword({
+    const { data, error } = await supabaseClient.auth.signInWithPassword({
       email,
       password
     });
@@ -163,7 +163,7 @@ document.getElementById("adminLoginForm").addEventListener("submit", async funct
     if (adminError) throw adminError;
 
     if (!adminRecord) {
-      await supabase.auth.signOut();
+      await supabaseClient.auth.signOut();
       throw new Error("Access denied. You are not an authorized administrator.");
     }
 
