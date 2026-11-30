@@ -209,5 +209,104 @@ th {
 
 </main>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+const SUPABASE_URL = "https://athywhtfrecedfhsezng.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_IQtNeJdWDz-hUXAw60n3FA_7jssbl2r";
+
+const supabase = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_ANON_KEY
+);
+
+async function loadDashboard() {
+  const { data: sessionData, error: sessionError } =
+    await supabase.auth.getSession();
+
+  if (sessionError || !sessionData.session) {
+    window.location.href = "admin.html";
+    return;
+  }
+
+  const user = sessionData.session.user;
+
+  const { data: adminRecord, error: adminError } = await supabase
+    .from("admin_users")
+    .select("user_id")
+    .eq("user_id", user.id)
+    .maybeSingle();
+
+  if (adminError || !adminRecord) {
+    await supabase.auth.signOut();
+    alert("Access denied. Admin authorization required.");
+    window.location.href = "admin.html";
+    return;
+  }
+
+  const { data: applications, error } = await supabase
+    .from("applications")
+    .select("full_name,email,category,transaction_id,application_status,created_at")
+    .order("created_at", { ascending: false });
+
+  if (error) {
+    document.getElementById("applicationsTable").innerHTML =
+      '<tr><td colspan="5" class="message">Could not load applications.</td></tr>';
+    alert("Error loading applications: " + error.message);
+    return;
+  }
+
+  const records = applications || [];
+
+  document.getElementById("totalCount").textContent = records.length;
+
+  document.getElementById("pendingCount").textContent =
+    records.filter(a => a.application_status === "pending").length;
+
+  document.getElementById("approvedCount").textContent =
+    records.filter(a => a.application_status === "approved").length;
+
+  document.getElementById("rejectedCount").textContent =
+    records.filter(a => a.application_status === "rejected").length;
+
+  function safe(value) {
+    return String(value ?? "").replace(/[&<>"']/g, char => ({
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#39;"
+    })[char]);
+  }
+
+  const table = document.getElementById("applicationsTable");
+
+  if (records.length === 0) {
+    table.innerHTML =
+      '<tr><td colspan="5" class="message">No applications found.</td></tr>';
+    return;
+  }
+
+  table.innerHTML = records.map(app => `
+    <tr>
+      <td>${safe(app.full_name)}</td>
+      <td>${safe(app.email)}</td>
+      <td>${safe(app.category)}</td>
+      <td>${safe(app.transaction_id)}</td>
+      <td>${safe(app.application_status)}</td>
+    </tr>
+  `).join("");
+}
+
+document.getElementById("logoutButton").addEventListener("click", async () => {
+  await supabase.auth.signOut();
+  window.location.href = "admin.html";
+});
+
+loadDashboard();
+</script>
+</body>
+</html>
+
 </body>
 </html>
