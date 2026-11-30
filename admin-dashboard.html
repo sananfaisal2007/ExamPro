@@ -185,11 +185,21 @@ th {
       <table>
         <thead>
           <tr>
-            <th>Applicant Name</th>
-            <th>Email</th>
-            <th>Category</th>
-            <th>Transaction ID</th>
-            <th>Status</th>
+            <th>Full Name</th>
+<th>Father Name</th>
+<th>Date of Birth</th>
+<th>Age</th>
+<th>Gender</th>
+<th>Email</th>
+<th>Mobile</th>
+<th>City</th>
+<th>Education</th>
+<th>Institute</th>
+<th>Category</th>
+<th>Fee</th>
+<th>Transaction ID</th>
+<th>Status</th>
+<th>Roll Number</th>
           </tr>
         </thead>
 
@@ -246,7 +256,7 @@ async function loadDashboard() {
 
   const { data: applications, error } = await supabase
     .from("applications")
-    .select("full_name,email,category,transaction_id,application_status,created_at")
+    .select("full_name,father_name,date_of_birth,age,gender,email,mobile,city,education_level,institute_name,category,application_fee,transaction_id,payment_proof_path,application_status,roll_number,created_at")
     .order("created_at", { ascending: false });
 
   if (error) {
@@ -290,10 +300,20 @@ async function loadDashboard() {
   table.innerHTML = records.map(app => `
     <tr>
       <td>${safe(app.full_name)}</td>
-      <td>${safe(app.email)}</td>
-      <td>${safe(app.category)}</td>
-      <td>${safe(app.transaction_id)}</td>
-      <td>${safe(app.application_status)}</td>
+<td>${safe(app.father_name)}</td>
+<td>${safe(app.date_of_birth)}</td>
+<td>${safe(app.age)}</td>
+<td>${safe(app.gender)}</td>
+<td>${safe(app.email)}</td>
+<td>${safe(app.mobile)}</td>
+<td>${safe(app.city)}</td>
+<td>${safe(app.education_level)}</td>
+<td>${safe(app.institute_name)}</td>
+<td>${safe(app.category)}</td>
+<td>Rs. ${safe(app.application_fee)}</td>
+<td>${safe(app.transaction_id)}</td>
+<td>${safe(app.application_status)}</td>
+<td>${safe(app.roll_number)}</td>
     </tr>
   `).join("");
 }
