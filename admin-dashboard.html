@@ -357,6 +357,49 @@ async function loadDashboard() {
     }
   });
 });
+  document.querySelectorAll(".approve-btn, .reject-btn").forEach(button => {
+  button.addEventListener("click", async () => {
+
+    const action = button.classList.contains("approve-btn")
+      ? "approve"
+      : "reject";
+
+    const applicationId = button.dataset.id;
+
+    if (!confirm(`Are you sure you want to ${action} this application?`)) {
+      return;
+    }
+
+    button.disabled = true;
+
+    try {
+      const { data, error } = await supabase.functions.invoke(
+        "manage-application",
+        {
+          body: {
+            application_id: applicationId,
+            action: action
+          }
+        }
+      );
+
+      if (error) throw error;
+      if (!data.success) throw new Error(data.error);
+
+      alert(
+        action === "approve"
+          ? "Application approved! Roll Number: " + data.application.roll_number
+          : "Application rejected successfully."
+      );
+
+      await loadDashboard();
+
+    } catch (error) {
+      alert("Error: " + error.message);
+      button.disabled = false;
+    }
+  });
+});
 }
 
 document.getElementById("logoutButton").addEventListener("click", async () => {
