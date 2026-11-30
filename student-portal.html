@@ -1,0 +1,159 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Portal | MERITQUEST</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: #101827;
+      color: #f5f0e6;
+      min-height: 100vh;
+    }
+
+    header {
+      padding: 22px 8%;
+      border-bottom: 1px solid #394252;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      color: #D6A84B;
+      font-size: 25px;
+      font-weight: bold;
+      letter-spacing: 2px;
+    }
+
+    header a {
+      color: #D6A84B;
+      text-decoration: none;
+    }
+
+    main {
+      max-width: 480px;
+      margin: 70px auto;
+      padding: 35px 25px;
+      background: #1b2638;
+      border: 1px solid #394252;
+      border-radius: 12px;
+    }
+
+    h1 {
+      color: #D6A84B;
+      text-align: center;
+      margin-bottom: 12px;
+    }
+
+    .subtitle {
+      text-align: center;
+      color: #c5c9d0;
+      margin-bottom: 30px;
+      line-height: 1.6;
+    }
+
+    label {
+      display: block;
+      margin: 18px 0 8px;
+    }
+
+    input {
+      width: 100%;
+      padding: 13px;
+      border-radius: 6px;
+      border: 1px solid #596579;
+      background: #101827;
+      color: white;
+      font-size: 15px;
+    }
+
+    button {
+      width: 100%;
+      padding: 14px;
+      margin-top: 22px;
+      background: #D6A84B;
+      color: #101827;
+      border: none;
+      border-radius: 6px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #e8bd68;
+    }
+
+    #message {
+      text-align: center;
+      margin-top: 20px;
+      color: #D6A84B;
+      line-height: 1.5;
+    }
+
+    footer {
+      text-align: center;
+      padding: 25px;
+      color: #9da6b5;
+      font-size: 13px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="logo">MERITQUEST</div>
+    <a href="index.html">Back to Home</a>
+  </header>
+
+  <main>
+    <h1>Student Portal</h1>
+
+    <p class="subtitle">
+      Welcome to your MERITQUEST student account.
+      Enter your registered email to continue.
+    </p>
+
+    <form id="studentLoginForm">
+      <label for="studentEmail">Registered Email Address</label>
+      <input
+        type="email"
+        id="studentEmail"
+        placeholder="Enter your registered email"
+        required
+      >
+
+      <button type="submit">Continue</button>
+    </form>
+
+    <p id="message"></p>
+  </main>
+
+  <footer>
+    MERITQUEST — Excellence • Knowledge • Merit
+    <br>
+    Independent Educational Initiative
+  </footer>
+
+  <script>
+    document.getElementById("studentLoginForm").addEventListener("submit", function(event) {
+      event.preventDefault();
+
+      document.getElementById("message").textContent =
+        "Student login is being configured. Please check back soon.";
+    });
+  </script>
+
+</body>
+</html>
