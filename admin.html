@@ -154,7 +154,7 @@ document.getElementById("adminLoginForm").addEventListener("submit", async funct
 
     if (error) throw error;
 
-    const { data: adminRecord, error: adminError } = await supabase
+    const { data: adminRecord, error: adminError } = await supabaseClient
       .from("admin_users")
       .select("user_id")
       .eq("user_id", data.user.id)
