@@ -233,7 +233,7 @@ const supabaseClient = window.supabase.createClient(
 
 async function loadDashboard() {
   const { data: sessionData, error: sessionError } =
-    await supabase.auth.getSession();
+    await supabaseClient.auth.getSession();
 
   if (sessionError || !sessionData.session) {
     window.location.href = "admin.html";
@@ -249,7 +249,7 @@ async function loadDashboard() {
     .maybeSingle();
 
   if (adminError || !adminRecord) {
-    await supabase.auth.signOut();
+    await supabaseClient.auth.signOut();
     alert("Access denied. Admin authorization required.");
     window.location.href = "admin.html";
     return;
@@ -403,7 +403,7 @@ async function loadDashboard() {
 }
 
 document.getElementById("logoutButton").addEventListener("click", async () => {
-  await supabase.auth.signOut();
+  await supabaseClient.auth.signOut();
   window.location.href = "admin.html";
 });
 
