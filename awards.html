@@ -136,67 +136,111 @@ nav a:hover {
   border-radius: 0 0 10px 10px;
 }
 
+
 .award-card {
-  background: #19263a;
-  border: 1px solid #34445b;
-  border-radius: 9px;
-  padding: 25px 17px;
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(145deg, #1d2c43, #121d2e);
+  border: 1px solid #46536a;
+  border-radius: 14px;
+  padding: 30px 20px;
   text-align: center;
+  transition: transform 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+}
+
+.award-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, #d6a84b, transparent);
+}
+
+.award-card:hover {
+  transform: translateY(-8px);
+  border-color: #d6a84b;
+  box-shadow: 0 12px 35px rgba(214, 168, 75, 0.15);
 }
 
 .trophy {
-  font-size: 42px;
-  margin-bottom: 10px;
+  font-size: 52px;
+  margin-bottom: 15px;
+  filter: drop-shadow(0 5px 10px rgba(214, 168, 75, 0.2));
+  transition: transform 0.3s ease;
+}
+
+.award-card:hover .trophy {
+  transform: scale(1.15);
 }
 
 .award-card h3 {
   color: #d6a84b;
-  margin-bottom: 15px;
+  font-size: 20px;
+  margin-bottom: 18px;
 }
 
 .prize {
   text-align: left;
   color: #d5deea;
   font-size: 14px;
+  line-height: 1.8;
 }
 
 .prize p {
-  margin: 9px 0;
+  margin: 11px 0;
 }
 
 .money {
-  font-size: 23px;
-  color: #d6a84b;
+  font-size: 26px;
+  color: #edc46d;
   font-weight: bold;
-  margin: 12px 0;
+  margin: 15px 0;
+  text-align: center;
+  padding: 10px;
+  background: rgba(214, 168, 75, 0.08);
+  border-radius: 8px;
 }
 
 .certificate {
-  background: #19263a;
+  background: linear-gradient(135deg, #1d2c43, #151f30);
   border: 1px solid #46536a;
-  border-radius: 10px;
+  border-left: 4px solid #d6a84b;
+  border-radius: 12px;
   padding: 30px;
   margin-bottom: 35px;
+  transition: border-color 0.3s ease, transform 0.3s ease;
+}
+
+.certificate:hover {
+  border-color: #d6a84b;
+  transform: translateX(4px);
 }
 
 .certificate h2 {
   color: #d6a84b;
-  margin-bottom: 10px;
+  margin-bottom: 14px;
 }
 
 .certificate p {
   color: #b9c3d1;
+  line-height: 1.9;
 }
 
 .notice {
-  padding: 22px;
-  background: #19263a;
+  padding: 25px;
+  background: rgba(214, 168, 75, 0.06);
+  border: 1px solid #46536a;
   border-left: 4px solid #d6a84b;
+  border-radius: 10px;
   color: #b9c3d1;
+  line-height: 1.9;
 }
 
 .notice strong {
-  color: #d6a84b;
+  color: #edc46d;
+  font-size: 17px;
 }
 
 footer {
@@ -214,7 +258,20 @@ footer {
   .award-grid {
     grid-template-columns: 1fr;
   }
+
+  .award-card {
+    padding: 25px 18px;
+  }
+
+  .category-header {
+    padding: 20px;
+  }
+
+  .certificate {
+    padding: 22px;
+  }
 }
+
 </style>
 </head>
 
@@ -241,23 +298,22 @@ footer {
   </p>
 </section>
 
+
 <main class="container">
 
-  <h2 class="section-title">Our <span>Award Categories</span></h2>
-
+  <h2 class="section-title">MERITQUEST <span>National Awards</span></h2>
   <p class="intro">
-    Every category has its own examination, merit ranking
-    and top-three position awards.
+    Recognising talent, rewarding excellence and celebrating
+    the achievements of outstanding students across Pakistan.
   </p>
 
-  <!-- CATEGORY 1 -->
-
+  <!-- CATEGORY 01 -->
   <section class="category">
 
     <div class="category-header">
       <div class="label">CATEGORY 01</div>
-      <h2>Secondary Education Category</h2>
-      <p>Age eligibility: 16–18 Years</p>
+      <h2>Middle School Category</h2>
+      <p>Class 6 & 7 | Independent Merit Competition</p>
     </div>
 
     <div class="award-grid">
@@ -266,10 +322,11 @@ footer {
         <div class="trophy">🏆</div>
         <h3>1st Position</h3>
         <div class="prize">
-          <p>✓ Official Certificate</p>
-          <p>✓ Laptop</p>
+          <p>✓ Laptop Award</p>
           <div class="money">Rs. 10,000</div>
-          <p>✓ 3 Months School Fee Support</p>
+          <p>✓ 3 Months Educational Fee Support</p>
+          <p>✓ 2–3 Achievement Certificates</p>
+          <p>✓ Special Winner Trophy</p>
         </div>
       </div>
 
@@ -277,9 +334,11 @@ footer {
         <div class="trophy">🥈</div>
         <h3>2nd Position</h3>
         <div class="prize">
-          <p>✓ Official Certificate</p>
-          <p>✓ Laptop</p>
-          <div class="money">Rs. 5,000</div>
+          <p>✓ Laptop Award</p>
+          <div class="money">Rs. 10,000</div>
+          <p>✓ 3 Months Educational Fee Support</p>
+          <p>✓ 2–3 Achievement Certificates</p>
+          <p>✓ Special Winner Trophy</p>
         </div>
       </div>
 
@@ -287,23 +346,35 @@ footer {
         <div class="trophy">🥉</div>
         <h3>3rd Position</h3>
         <div class="prize">
-          <p>✓ Official Certificate</p>
-          <p>✓ Laptop</p>
-          <div class="money">Rs. 3,000</div>
+          <p>✓ Laptop Award</p>
+          <div class="money">Rs. 10,000</div>
+          <p>✓ 3 Months Educational Fee Support</p>
+          <p>✓ 2–3 Achievement Certificates</p>
+          <p>✓ Special Winner Trophy</p>
         </div>
       </div>
 
     </div>
+
+    <div class="certificate">
+      <h2>Positions 4–10 | Merit Recognition</h2>
+      <p>
+        ✓ Merit Achievement Certificate<br>
+        ✓ Special Recognition Award<br>
+        ✓ Additional laptop award may also be available,
+        subject to sponsorship and availability.
+      </p>
+    </div>
+
   </section>
 
-  <!-- CATEGORY 2 -->
-
+  <!-- CATEGORY 02 -->
   <section class="category">
 
     <div class="category-header">
       <div class="label">CATEGORY 02</div>
-      <h2>Higher Secondary & Undergraduate Category</h2>
-      <p>Age eligibility: 18–24 Years</p>
+      <h2>Secondary School Category</h2>
+      <p>Class 8, 9 & 10 | Independent Merit Competition</p>
     </div>
 
     <div class="award-grid">
@@ -312,10 +383,11 @@ footer {
         <div class="trophy">🏆</div>
         <h3>1st Position</h3>
         <div class="prize">
-          <p>✓ Official Certificate</p>
-          <p>✓ Laptop</p>
+          <p>✓ Laptop Award</p>
           <div class="money">Rs. 10,000</div>
           <p>✓ 3 Months Educational Fee Support</p>
+          <p>✓ 2–3 Achievement Certificates</p>
+          <p>✓ Special Winner Trophy</p>
         </div>
       </div>
 
@@ -323,9 +395,11 @@ footer {
         <div class="trophy">🥈</div>
         <h3>2nd Position</h3>
         <div class="prize">
-          <p>✓ Official Certificate</p>
-          <p>✓ Laptop</p>
-          <div class="money">Rs. 5,000</div>
+          <p>✓ Laptop Award</p>
+          <div class="money">Rs. 10,000</div>
+          <p>✓ 3 Months Educational Fee Support</p>
+          <p>✓ 2–3 Achievement Certificates</p>
+          <p>✓ Special Winner Trophy</p>
         </div>
       </div>
 
@@ -333,23 +407,35 @@ footer {
         <div class="trophy">🥉</div>
         <h3>3rd Position</h3>
         <div class="prize">
-          <p>✓ Official Certificate</p>
-          <p>✓ Laptop</p>
-          <div class="money">Rs. 3,000</div>
+          <p>✓ Laptop Award</p>
+          <div class="money">Rs. 10,000</div>
+          <p>✓ 3 Months Educational Fee Support</p>
+          <p>✓ 2–3 Achievement Certificates</p>
+          <p>✓ Special Winner Trophy</p>
         </div>
       </div>
 
     </div>
+
+    <div class="certificate">
+      <h2>Positions 4–10 | Merit Recognition</h2>
+      <p>
+        ✓ Merit Achievement Certificate<br>
+        ✓ Special Recognition Award<br>
+        ✓ Additional laptop award may also be available,
+        subject to sponsorship and availability.
+      </p>
+    </div>
+
   </section>
 
-  <!-- CATEGORY 3 -->
-
+  <!-- CATEGORY 03 -->
   <section class="category">
 
     <div class="category-header">
       <div class="label">CATEGORY 03</div>
-      <h2>Graduate & Professional Development Category</h2>
-      <p>Age eligibility: 24–34 Years</p>
+      <h2>Intermediate Category</h2>
+      <p>FSc Part 1 & Part 2 | Independent Merit Competition</p>
     </div>
 
     <div class="award-grid">
@@ -358,9 +444,11 @@ footer {
         <div class="trophy">🏆</div>
         <h3>1st Position</h3>
         <div class="prize">
-          <p>✓ Official Certificate</p>
-          <p>✓ Laptop</p>
+          <p>✓ Laptop Award</p>
           <div class="money">Rs. 20,000</div>
+          <p>✓ 3 Months Educational Fee Support</p>
+          <p>✓ 2–3 Achievement Certificates</p>
+          <p>✓ Special Winner Trophy</p>
         </div>
       </div>
 
@@ -368,9 +456,11 @@ footer {
         <div class="trophy">🥈</div>
         <h3>2nd Position</h3>
         <div class="prize">
-          <p>✓ Official Certificate</p>
-          <p>✓ Laptop</p>
-          <div class="money">Rs. 10,000</div>
+          <p>✓ Laptop Award</p>
+          <div class="money">Rs. 20,000</div>
+          <p>✓ 3 Months Educational Fee Support</p>
+          <p>✓ 2–3 Achievement Certificates</p>
+          <p>✓ Special Winner Trophy</p>
         </div>
       </div>
 
@@ -378,37 +468,51 @@ footer {
         <div class="trophy">🥉</div>
         <h3>3rd Position</h3>
         <div class="prize">
-          <p>✓ Official Certificate</p>
-          <p>✓ Laptop</p>
-          <div class="money">Rs. 8,000</div>
+          <p>✓ Laptop Award</p>
+          <div class="money">Rs. 20,000</div>
+          <p>✓ 3 Months Educational Fee Support</p>
+          <p>✓ 2–3 Achievement Certificates</p>
+          <p>✓ Special Winner Trophy</p>
         </div>
       </div>
 
     </div>
+
+    <div class="certificate">
+      <h2>Positions 4–10 | Merit Recognition</h2>
+      <p>
+        ✓ Merit Achievement Certificate<br>
+        ✓ Special Recognition Award<br>
+        ✓ Additional laptop award may also be available,
+        subject to sponsorship and availability.
+      </p>
+    </div>
+
   </section>
 
   <section class="certificate">
     <h2>Every Participant Matters</h2>
     <p>
-      Every student who completes the examination will
-      be eligible for a digital participation certificate,
-      whether they pass or fail. Position awards will be
-      given separately to the top three participants in
-      each category.
+      Every participant who completes the examination may
+      receive a digital participation certificate. Top
+      performers will receive separate merit recognition
+      according to their category and final ranking.
     </p>
   </section>
 
   <div class="notice">
-    <strong>Important Award Policy</strong>
+    <strong>Important Award Information</strong>
     <p>
-      The listed awards are proposed program commitments.
-      Final eligibility, prize delivery, fee-support conditions,
-      tie-break rules and award arrangements will be published
-      in the official competition terms before registration.
+      Awards and financial benefits displayed on this page
+      represent proposed award packages and are subject to
+      sponsorship, funding confirmation and final program
+      terms. Confirmed awards and distribution arrangements
+      will be communicated before final award distribution.
     </p>
   </div>
 
 </main>
+
 
 <footer>
   <strong style="color:#d6a84b;">MERITQUEST</strong>
