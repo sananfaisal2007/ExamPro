@@ -269,15 +269,19 @@ footer {
 
   <h2>03. Educational Information</h2>
 
-  <label>Current Education Level</label>
+<label>Current Class / Education Level</label>
 <select id="educationLevel" required>
-  <option value="">Select Education</option>
-  <option value="Matric">Matric</option>
-  <option value="Intermediate">Intermediate / FSc / FA / ICS</option>
-  <option value="Undergraduate">Undergraduate / BS</option>
-  <option value="Graduate">Graduate</option>
-  <option value="Postgraduate">Postgraduate</option>
-  <option value="Other">Other</option>
+  <option value="">Select Your Class</option>
+
+  <option value="Class 6">Class 6</option>
+  <option value="Class 7">Class 7</option>
+
+  <option value="Class 8">Class 8</option>
+  <option value="Class 9">Class 9</option>
+  <option value="Class 10">Class 10</option>
+
+  <option value="FSc Part 1">FSc Part 1</option>
+  <option value="FSc Part 2">FSc Part 2</option>
 </select>
 
   <label>Institute / University Name</label>
@@ -285,14 +289,13 @@ footer {
 
   <h2>04. Examination Category</h2>
 
-  <label>Select Your Category</label>
-  <select id="category" required disabled>
-    <option value="">Choose Examination Category</option>
-    <option value="secondary">Secondary Education Category (16–20)</option>
-<option value="undergraduate">Higher Secondary & Undergraduate Category (21–24)</option>
-<option value="graduate">Graduate & Professional Development Category (25–32)</option>
-  </select>
-
+<label>Select Your Category</label>
+<select id="category" required disabled>
+  <option value="">Choose Examination Category</option>
+  <option value="middle">Middle School (Class 6–7)</option>
+  <option value="secondary">Secondary School (Class 8–10)</option>
+  <option value="intermediate">Intermediate (FSc)</option>
+</select>
   <div class="category-info" id="categoryInfo"></div>
   
 <h2>05. Application Fee Payment</h2>
@@ -426,42 +429,33 @@ const info = document.getElementById("categoryInfo");
 
 category.addEventListener("change", function() {
 
- const descriptions = {
-  secondary: "Secondary Education Category — Age range: 16–20 years.",
-  undergraduate: "Higher Secondary & Undergraduate Category — Age range: 21–24 years.",
-  graduate: "Graduate & Professional Development Category — Age range: 25–32 years."
+const descriptions = {
+  middle: "Middle School Category — Class 6 and 7.",
+  secondary: "Secondary School Category — Class 8, 9 and 10.",
+  intermediate: "Intermediate Category — FSc Part 1 and Part 2."
 };
 
-  info.textContent = descriptions[this.value] || "";
-  info.style.display = this.value ? "block" : "none";
+info.textContent = descriptions[this.value] || "";
+info.style.display = this.value ? "block" : "none";
 });
+
 function checkEligibility() {
-  if (!dob.value || !category.value) return;
+  const selectedClass = document.getElementById("educationLevel").value;
+  const selectedCategory = category.value;
 
-  const birthDate = new Date(dob.value + "T00:00:00");
-  const today = new Date();
-
-  let age = today.getFullYear() - birthDate.getFullYear();
-
-  if (
-    today.getMonth() < birthDate.getMonth() ||
-    (today.getMonth() === birthDate.getMonth() &&
-     today.getDate() < birthDate.getDate())
-  ) {
-    age--;
-  }
+  if (!selectedClass || !selectedCategory) return;
 
   const rules = {
-    secondary: age >= 16 && age <= 20,
-undergraduate: age >= 21 && age <= 24,
-graduate: age >= 25 && age <= 32
+    middle: ["Class 6", "Class 7"],
+    secondary: ["Class 8", "Class 9", "Class 10"],
+    intermediate: ["FSc Part 1", "FSc Part 2"]
   };
 
-  if (rules[category.value]) {
+  if (rules[selectedCategory]?.includes(selectedClass)) {
     info.textContent = "✓ You are eligible for this examination category.";
     info.style.color = "#4ade80";
   } else {
-    info.textContent = "✗ Your age does not match this examination category. Please select the correct category.";
+    info.textContent = "✗ Your selected class does not match this category. Please choose the correct category.";
     info.style.color = "#f87171";
   }
 
@@ -475,18 +469,18 @@ category.addEventListener("change", checkEligibility);
 document.getElementById("applicationForm").addEventListener("submit", async function(e) {
   e.preventDefault();
 
-  const selectedAge = parseInt(ageField.value);
+ const selectedClass = document.getElementById("educationLevel").value;
 
-  const rules = {
-    secondary: selectedAge >= 16 && selectedAge <= 20,
-    undergraduate: selectedAge >= 21 && selectedAge <= 24,
-    graduate: selectedAge >= 25 && selectedAge <= 32
-  };
+const rules = {
+  middle: ["Class 6", "Class 7"],
+  secondary: ["Class 8", "Class 9", "Class 10"],
+  intermediate: ["FSc Part 1", "FSc Part 2"]
+};
 
-  if (!rules[category.value]) {
-    alert("Application rejected! Your age does not match the selected category.");
-    return;
-  }
+if (!rules[category.value]?.includes(selectedClass)) {
+  alert("Application rejected! Your selected class does not match the examination category.");
+  return;
+}
 
   const transactionId = document.getElementById("transactionId").value.trim();
   const paymentProof = document.getElementById("paymentProof").files[0];
